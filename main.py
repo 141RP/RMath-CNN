@@ -41,7 +41,7 @@ def main():
     parser.add_argument('--epochs', type=int, default=20, help="Number of training epochs")
     parser.add_argument('--batch-size', type=int, default=32, dest='batch_size', help="Mini-batch size")
     parser.add_argument('--lr', type=float, default=0.001, help="Initial learning rate")
-    parser.add_argument('--lr-schedule', type=str, default='cosine', choices=['constant', 'step', 'cosine', 'experimental', 'experiment-2'], dest='lr_schedule', help="LR Schedule")
+    parser.add_argument('--lr-schedule', type=str, default='constant', choices=['constant', 'step', 'cosine', 'experimental', 'experiment-2'], dest='lr_schedule', help="LR Schedule")
     parser.add_argument('--optimizer', type=str, default='adam', choices=['sgd', 'momentum', 'adam'], help="Optimizer")
     parser.add_argument('--dropout', type=float, default=0.0, help="Dropout rate")
     parser.add_argument('--save-model', action='store_true', dest='save_model', help="Save weights after training")
