@@ -21,9 +21,10 @@ class SGD(Optimizer):
                 self.velocities[layer_id][key] = np.zeros_like(params[key])
 
         for key in params:
-            if key in grads and grads[key] is not None:
+            grad_key = f"d{key}"
+            if grad_key in grads and grads[grad_key] is not None:
                 v = self.velocities[layer_id][key]
-                v = self.momentum * v - self.lr * grads[key]
+                v = self.momentum * v - self.lr * grads[grad_key]
                 self.velocities[layer_id][key] = v
                 params[key] += v
 
@@ -54,9 +55,10 @@ class Adam(Optimizer):
         t = self.t[layer_id]
 
         for key in params:
-            if key in grads and grads[key] is not None:
-                self.m[layer_id][key] = self.beta1 * self.m[layer_id][key] + (1 - self.beta1) * grads[key]
-                self.v[layer_id][key] = self.beta2 * self.v[layer_id][key] + (1 - self.beta2) * (grads[key] ** 2)
+            grad_key = f"d{key}"
+            if grad_key in grads and grads[grad_key] is not None:
+                self.m[layer_id][key] = self.beta1 * self.m[layer_id][key] + (1 - self.beta1) * grads[grad_key]
+                self.v[layer_id][key] = self.beta2 * self.v[layer_id][key] + (1 - self.beta2) * (grads[grad_key] ** 2)
                 
                 m_hat = self.m[layer_id][key] / (1 - self.beta1 ** t)
                 v_hat = self.v[layer_id][key] / (1 - self.beta2 ** t)
